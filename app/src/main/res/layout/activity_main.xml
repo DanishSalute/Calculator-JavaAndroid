@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1F2937"
+    tools:context=".MainActivity">
+
+    <!-- Display Area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="bottom|end"
+        android:padding="24dp">
+
+        <!-- Calculation History (Small Text) -->
+        <TextView
+            android:id="@+id/historyTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="#9CA3AF"
+            android:textSize="24sp"
+            android:maxLines="1"
+            android:ellipsize="start"
+            android:paddingBottom="8dp" />
+
+        <!-- Current Output (Large Text) -->
+        <TextView
+            android:id="@+id/resultTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="@android:color/white"
+            android:textSize="72sp"
+            android:maxLines="1"
+            android:ellipsize="start" />
+    </LinearLayout>
+
+    <!-- Keypad Area -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:useDefaultMargins="false"
+        android:padding="0dp">
+
+        <!-- Row 1 (Utility Buttons - Gray) -->
+        <Button
+            android:id="@+id/btn_clear"
+            android:text="AC"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#6B7280"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_sign"
+            android:text="±"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#6B7280"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_percent"
+            android:text="%"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#6B7280"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_divide"
+            android:text="÷"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#F97316"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+
+        <!-- Row 2 (Number Buttons - Dark Gray, Operation - Orange) -->
+        <Button
+            android:id="@+id/btn_7"
+            android:text="7"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_8"
+            android:text="8"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_9"
+            android:text="9"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_multiply"
+            android:text="×"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#F97316"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+
+        <!-- Row 3 -->
+        <Button
+            android:id="@+id/btn_4"
+            android:text="4"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_5"
+            android:text="5"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_6"
+            android:text="6"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_subtract"
+            android:text="−"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#F97316"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+
+        <!-- Row 4 -->
+        <Button
+            android:id="@+id/btn_1"
+            android:text="1"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_2"
+            android:text="2"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_3"
+            android:text="3"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_add"
+            android:text="+"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#F97316"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+
+        <!-- Row 5 (0 spans two columns) -->
+        <Button
+            android:id="@+id/btn_0"
+            android:text="0"
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnSpan="2"
+            android:layout_columnWeight="2"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_dot"
+            android:text="."
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#4B5563"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+        <Button
+            android:id="@+id/btn_equals"
+            android:text="="
+            android:layout_width="0dp"
+            android:layout_height="90dp"
+            android:layout_columnWeight="1"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#F97316"
+            android:onClick="onButtonClick"
+            android:layout_margin="1dp" />
+
+    </GridLayout>
+
+</LinearLayout>
